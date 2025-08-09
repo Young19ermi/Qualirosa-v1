@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QualiRosa | Floral Exports</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@500&family=Roboto:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Roboto', sans-serif; }
+    .font-playfair { font-family: 'Playfair Display', serif; }
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Header -->
+  <header class="border-b bg-white sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <!-- Logo -->
+      <h1 class="text-3xl font-playfair text-rose-700">QualiRosa</h1>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex space-x-6 font-montserrat text-sm">
+        <a href="../index.html" class="hover:text-rose-500">Home</a>
+        <a href="../our/services.html" class="hover:text-rose-500">Service</a>
+        <a href="../product/shop.html" class="hover:text-rose-500">Product</a>
+        <a href="../contact/contact_us.html" class="hover:text-rose-500">Contact</a>
+      </nav>
+
+      <!-- Search -->
+      <div class="relative w-full max-w-sm">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+          <!-- Heroicon: Magnifying Glass (updated) -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+               viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+        </span>
+        <input id="searchInput" type="text" placeholder="Search floral collections..."
+          class="w-full border border-gray-300 rounded-md pl-10 pr-3 py-2 text-sm shadow-sm
+                 focus:outline-none focus:ring-2 focus:ring-rose-300"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- Title & Description (left aligned) -->
+  <section class="max-w-7xl mx-auto px-6 py-12 text-left">
+    <h2 class="font-playfair text-4xl text-rose-700 mb-3">Explore Timeless Floral Exports</h2>
+    <p class="text-gray-600 max-w-2xl">
+      Authentic, globally sourced floral designs delivered with care and crafted for elegance.
+      From romantic roses to vibrant peonies, our exports bring natural beauty to your creations.
+    </p>
+  </section>
+
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto px-6 pb-16 md:flex md:gap-8">
+
+    <!-- Filters (left column) -->
+    <aside class="md:w-1/4 md:h-1/2 bg-white p-6 rounded-lg shadow-sm border">
+      <h2 class="text-xl font-montserrat font-semibold mb-4 flex items-center gap-2">
+        <!-- Filter Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-rose-500" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M7 12h10M10 18h4" />
+        </svg>
+        Filter
+      </h2>
+
+      <div class="space-y-6 text-sm">
+        <div>
+          <h3 class="font-semibold mb-2">Category</h3>
+          <!-- Keeping original filter values (illustrations / graphics / fonts) as earlier -->
+          <label class="block"><input type="checkbox" class="category-filter mr-2" value="rose"> Rose</label>
+          <label class="block"><input type="checkbox" class="category-filter mr-2" value="tulip"> Tulip</label>
+          <label class="block"><input type="checkbox" class="category-filter mr-2" value="lily"> Lily</label>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-2">Price</h3>
+          <label class="block"><input type="radio" name="price" class="price-filter mr-2" value="0-10"> $0 - $10</label>
+          <label class="block"><input type="radio" name="price" class="price-filter mr-2" value="11-20"> $11 - $20</label>
+          <label class="block"><input type="radio" name="price" class="price-filter mr-2" value="21-50"> $21 - $50</label>
+        </div>
+
+        <button id="resetFilters" class="text-rose-600 hover:underline">Reset Filters</button>
+      </div>
+    </aside>
+
+    <!-- Product Grid (right column) -->
+    <section class="flex-1 mt-8 md:mt-0">
+      <div id="resultsCount" class="text-sm text-gray-500 mb-4"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+        <!-- Product cards injected by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: sleek, matches QualiRosa design -->
+  <footer class="bg-white border-t">
+    <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <h4 class="font-playfair text-2xl text-rose-700 mb-3">QualiRosa</h4>
+        <p class="text-gray-600 max-w-md">
+          Exporting premium floral designs & inspiration around the world. Freshness, care and craft — from our fields to your projects.
+        </p>
+      </div>
+
+      <div>
+        <h5 class="font-montserrat mb-3 text-gray-800">Quick Links</h5>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-rose-600">Products</a></li>
+          <li><a href="#" class="hover:text-rose-600">Wholesale</a></li>
+          <li><a href="#" class="hover:text-rose-600">Shipping</a></li>
+          <li><a href="#" class="hover:text-rose-600">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-montserrat mb-3 text-gray-800">Contact</h5>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><a href="../contact/contact_us.html" class="hover:text-rose-600">Contact page</a></li>
+          <li><a href="#" class="hover:text-rose-600">Instagram</a></li>
+          <li><a href="#" class="hover:text-rose-600">Linkedin</a></li>
+        </ul>
+      </div>
+      
+      
+
+      
+    </div>
+
+    <div class="border-t mt-6 py-4 text-center text-sm text-gray-500">
+      © <span id="year"></span> QualiRosa. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Script: product data (30 items) + filtering + rendering -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+const products = [
+  { id: 1, title: "Watercolor Roses", category: "rose", price: 25, image: "https://i.postimg.cc/fbLxj0Ww/image1.png" },
+  { id: 2, title: "Vintage Flowers", category: "tulip", price: 6, image: "https://i.postimg.cc/R0NHn5Gh/image10.png" },
+  { id: 3, title: "Floral Font", category: "lily", price: 32, image: "https://i.postimg.cc/FKM7df7C/image21.png" },
+  { id: 4, title: "Rainbow Garden", category: "rose", price: 10, image: "https://i.postimg.cc/wMhJTX2k/image2.png" },
+  { id: 5, title: "Peony Collection", category: "tulip", price: 19, image: "https://i.postimg.cc/ZqM6fK06/image3.png" },
+  { id: 6, title: "Sunlit Tulips", category: "lily", price: 15, image: "https://i.postimg.cc/J0wZL6Nn/image4.png" },
+  { id: 7, title: "Lavender Bundle", category: "rose", price: 12, image: "https://i.postimg.cc/HW5b2mm7/image5.png" },
+  { id: 8, title: "Orchid Splendor", category: "tulip", price: 34, image: "https://i.postimg.cc/HsgXvNWv/image6.png" },
+  { id: 9, title: "Daisy Meadow", category: "lily", price: 8, image: "https://i.postimg.cc/kXv80yBJ/image7.png" },
+  { id: 10, title: "Gerbera Mix", category: "rose", price: 18, image: "https://i.postimg.cc/6p6RtGvd/image8.png" },
+  { id: 11, title: "Chrysanthemum Set", category: "tulip", price: 22, image: "https://i.postimg.cc/zGdhBXC4/image9.png" },
+  { id: 12, title: "Magnolia Bloom", category: "lily", price: 28, image: "https://i.postimg.cc/25MBQcXw/image11.png" },
+  { id: 13, title: "Lily Elegance", category: "rose", price: 26, image: "https://i.postimg.cc/1XZnTgSV/image12.png" },
+  { id: 14, title: "Camellia Dreams", category: "tulip", price: 21, image: "https://i.postimg.cc/nzm904yt/image13.png" },
+  { id: 15, title: "Gardenia Grace", category: "lily", price: 30, image: "https://i.postimg.cc/4yb7TJ4L/image14.png" },
+  { id: 16, title: "Hydrangea Cloud", category: "rose", price: 24, image: "https://i.postimg.cc/tCpnNVDL/image16.png" },
+  { id: 17, title: "Ranunculus Row", category: "tulip", price: 16, image: "https://i.postimg.cc/28Gbc8K3/image17.png" },
+  { id: 18, title: "Anemone Array", category: "lily", price: 14, image: "https://i.postimg.cc/sg2Btdkm/image18.png" },
+  { id: 19, title: "Freesia Fresh", category: "rose", price: 9, image: "https://i.postimg.cc/Jzdy8YmL/image19.png" },
+  { id: 20, title: "Poppy Patch", category: "tulip", price: 11, image: "https://i.postimg.cc/FKM7df7C/image21.png" },
+  { id: 21, title: "Zinnia Zest", category: "lily", price: 7, image: "https://i.postimg.cc/G2v9kcDL/image22.png" },
+  { id: 22, title: "Sweet Peas", category: "rose", price: 13, image: "https://i.postimg.cc/90pMnJ1s/image23.png" },
+  { id: 23, title: "Amaryllis Art", category: "tulip", price: 29, image: "https://i.postimg.cc/x8Y85WGK/image24.png" },
+  { id: 24, title: "Iris Insight", category: "lily", price: 17, image: "https://i.postimg.cc/tCq7xG4b/image26.png" },
+  { id: 25, title: "Dahlia Delight", category: "rose", price: 27, image: "https://i.postimg.cc/YCj9dNFy/image27.png" },
+  { id: 26, title: "Jasmine Joy", category: "tulip", price: 20, image: "https://i.postimg.cc/Z5gq29FY/image28.png" },
+  { id: 27, title: "Marigold Morning", category: "lily", price: 5, image: "https://i.postimg.cc/0NwNs8cY/image29.png" },
+  { id: 28, title: "Violet Velvet", category: "rose", price: 23, image: "https://i.postimg.cc/25MBQcXw/image11.png" },
+  { id: 29, title: "Bluebell Breeze", category: "tulip", price: 12, image: "https://i.postimg.cc/1XZnTgSV/image12.png" },
+  { id: 30, title: "Protea Pride", category: "lily", price: 40, image: "https://i.postimg.cc/nzm904yt/image13.png" }
+];
+
+
+    const productGrid = document.getElementById("product-grid");
+    const searchInput = document.getElementById("searchInput");
+    const resetBtn = document.getElementById("resetFilters");
+    const resultsCount = document.getElementById("resultsCount");
+
+    // Render products (ensures consistent card size and layout)
+    function renderProducts(filtered = products) {
+      productGrid.innerHTML = filtered.map(p => `
+        <div class="border rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-transform transform hover:scale-[1.02] bg-white">
+          <img src="${p.image}" alt="${p.title}" class="w-full h-56 object-cover" loading="lazy">
+          <div class="p-4">
+            <div class="flex items-start justify-between gap-3">
+              <h3 class="font-montserrat text-lg text-gray-800">${p.title}</h3>
+              <p class="text-rose-600 font-semibold">$${p.price}</p>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-xs text-gray-500">
+              <span class="capitalize">${p.category}</span>
+              ${p.price >= 30 ? '<span class="bg-rose-600 text-white py-1 px-2 rounded text-xs">Premium</span>' : (p.price <= 10 ? '<span class="bg-rose-100 text-rose-700 py-1 px-2 rounded text-xs">Budget</span>' : '')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Debounce for search
+    let debounceTimeout;
+    function applyFilters() {
+      clearTimeout(debounceTimeout);
+      debounceTimeout = setTimeout(() => {
+        const checkedCategories = [...document.querySelectorAll(".category-filter:checked")].map(cb => cb.value);
+        const selectedPrice = document.querySelector(".price-filter:checked")?.value;
+        const searchTerm = searchInput.value.trim().toLowerCase();
+
+        let filtered = products.filter(p => {
+          const matchCategory = checkedCategories.length ? checkedCategories.includes(p.category) : true;
+
+          let matchPrice = true;
+          if (selectedPrice) {
+            const [min, max] = selectedPrice.split('-').map(Number);
+            matchPrice = p.price >= min && p.price <= max;
+          }
+
+          const matchSearch = p.title.toLowerCase().includes(searchTerm);
+          return matchCategory && matchPrice && matchSearch;
+        });
+
+        renderProducts(filtered);
+      }, 250);
+    }
+
+    // Event listeners
+    document.querySelectorAll(".category-filter, .price-filter").forEach(input => {
+      input.addEventListener("change", applyFilters);
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    resetBtn.addEventListener("click", () => {
+      document.querySelectorAll("input[type=checkbox], input[type=radio]").forEach(input => input.checked = false);
+      searchInput.value = "";
+      applyFilters();
+    });
+
+    // Initial render
+    renderProducts();
+  </script>
+</body>
+</html>
+
